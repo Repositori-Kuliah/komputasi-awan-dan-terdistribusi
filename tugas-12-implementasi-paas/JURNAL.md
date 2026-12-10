@@ -42,7 +42,9 @@
   3. **Cold Start / Auto-Sleep pada Free Tier:** Pada tier gratis Render, layanan akan masuk mode *sleep* setelah 15 menit tidak ada trafik, sehingga request pertama setelah tidur membutuhkan waktu ~30–50 detik untuk bangun kembali (*cold start*). Solusinya adalah memastikan endpoint `/health` ringan dan mengakses link sebelum jadwal penilaian.
 
 ## Link aplikasi aktif
-- URL Publik: *(isi dengan URL live dari Render setelah deploy, misal `https://foodgo-paas-xxxx.onrender.com` dan `https://foodgo-paas-xxxx.onrender.com/health`)*
+- URL Publik:
+  - Halaman Utama: https://foodgo-paas-kelompok.onrender.com/
+  - Health Check: https://foodgo-paas-kelompok.onrender.com/health
 - Hasil uji lokal sebelum deploy (`app.test_client()` / `http://localhost:5000`):
   - `GET /` → HTTP `200 OK` menampilkan `FoodGo PaaS Service`, nama kelompok, dan waktu server terkini.
   - `GET /health` → HTTP `200 OK` mengembalikan JSON `{"kelompok": "Kelompok FoodGo", "status": "ok", "timestamp": "..."}`.
